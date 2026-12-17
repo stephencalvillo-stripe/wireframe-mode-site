@@ -13,3 +13,6 @@ npm run build
 ```
 
 Static Vite build: import the repo into Vercel and the defaults work.
+
+How this repo, the tool repo and the Console copy fit together, and how the site deploys:
+[how the repositories fit together](https://github.com/stephencalvillo-stripe/wireframe-mode/blob/main/docs/how-the-repos-fit.md).

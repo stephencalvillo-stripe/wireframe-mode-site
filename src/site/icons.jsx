@@ -96,3 +96,11 @@ export function TrashIcon({ size = 13, ...rest }) {
     </svg>
   );
 }
+
+export function PlusIcon({ size = 13, ...rest }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={2} {...rest}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}

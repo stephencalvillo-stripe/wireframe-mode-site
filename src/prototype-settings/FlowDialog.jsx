@@ -3,13 +3,16 @@ import { useEffect, useId, useRef, useState } from 'react';
 /**
  * Save a flow. `existing` is the loaded flow: saving asks whether to override
  * it or save a new flow, with the name prompt behind "Save as new flow".
- * Otherwise it asks for a name.
+ * Otherwise it asks for a name. With `isNew` it starts a fresh flow instead:
+ * it asks for a name, and nothing of the current selections is saved. With
+ * `isDone` (Done pressed on selections that aren't in a flow yet) the name is
+ * required: a view always belongs to a named flow, so it can be cancelled, or the
+ * selections discarded (`onDiscard`).
  */
-export default function FlowDialog({ existing, onSave, onOverride, onClose }) {
+export default function FlowDialog({ existing, isNew = false, isDone = false, onSave, onOverride, onDiscard, onClose }) {
   const [naming, setNaming] = useState(!existing);
   const [name, setName] = useState('');
   const titleId = useId();
-  const inputId = useId();
   const inputRef = useRef(null);
   const trimmed = name.trim();
 
@@ -40,11 +43,16 @@ export default function FlowDialog({ existing, onSave, onOverride, onClose }) {
             if (trimmed) onSave(trimmed);
           }}
         >
-          <h2 id={titleId} className="ps-dialog-title">Save flow</h2>
-          <label htmlFor={inputId} className="ps-field-label">Flow name</label>
+          <h2 id={titleId} className="ps-dialog-title">{isNew ? 'New flow' : isDone ? 'Name your flow' : 'Save flow'}</h2>
+          {isNew && (
+            <p className="ps-dialog-body">Starts over with the whole page wireframed. Pick what you want to bring back, then save it under this name.</p>
+          )}
+          {isDone && (
+            <p className="ps-dialog-body">Save these selections as a flow so you can come back to them later.</p>
+          )}
           <input
             ref={inputRef}
-            id={inputId}
+            aria-label="Flow name"
             className="ps-input"
             value={name}
             placeholder="e.g. Failed payments follow-up"
@@ -54,9 +62,12 @@ export default function FlowDialog({ existing, onSave, onOverride, onClose }) {
             {existing ? (
               <button type="button" className="ps-button" onClick={() => setNaming(false)}>Back</button>
             ) : (
-              <button type="button" className="ps-button" onClick={onClose}>Discard</button>
+              <>
+                {isDone && <button type="button" className="ps-button ps-button--start" onClick={onDiscard}>Discard</button>}
+                <button type="button" className="ps-button" onClick={onClose}>{isNew || isDone ? 'Cancel' : 'Discard'}</button>
+              </>
             )}
-            <button type="submit" className="ps-button ps-button--primary" disabled={!trimmed}>Save</button>
+            <button type="submit" className="ps-button ps-button--primary" disabled={!trimmed}>{isNew ? 'Create' : 'Save'}</button>
           </div>
         </form>
       ) : (

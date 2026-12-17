@@ -106,6 +106,14 @@ function SaveIcon() {
   );
 }
 
+function PlusIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
 function TrashIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -181,6 +189,9 @@ export default function PrototypeSettings({
   const [exporting, setExporting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [discarding, setDiscarding] = useState(false);
+  const [creating, setCreating] = useState(false);
+  // Done on picks that aren't in a flow yet asks for its name first.
+  const [naming, setNaming] = useState(false);
   // The bar stays up while it slides back down, so wireframe is already off but
   // the bar (and the room the page made for it) lingers.
   const [closing, setClosing] = useState(false);
@@ -266,6 +277,39 @@ export default function PrototypeSettings({
     setPicking(true);
   }
 
+  const doneRef = useRef(null);
+  function onDone() {
+    if (!activeFlow && picks.length > 0) {
+      setNaming(true);
+      return;
+    }
+    setPicking(false);
+  }
+
+  doneRef.current = onDone;
+
+  // Saves the picks under the name given at Done, then carries on to the view.
+  function nameFlow(name) {
+    saveFlow(name);
+    setNaming(false);
+    setPicking(false);
+  }
+
+  // Throws away the picks that were about to be named, back to a fully wireframed page.
+  function discardPicks() {
+    updateFlows(() => ({ picks: [] }));
+    setNaming(false);
+  }
+
+  // Starts a flow under a name: the high-fidelity picks are cleared, the page is
+  // wireframed again, and the flow it replaces is kept as it was saved.
+  function createFlow(name) {
+    const id = `flow-${Date.now().toString(36)}`;
+    updateFlows(state => ({ flows: [...state.flows, { id, name, picks: [] }], activeFlowId: id, picks: [] }));
+    setCreating(false);
+    setPicking(true);
+  }
+
   async function onExport() {
     setExporting(true);
     try {
@@ -320,7 +364,7 @@ export default function PrototypeSettings({
   useEffect(() => {
     if (!enabled || !picking) return undefined;
     const onKeyDown = event => {
-      if (event.key === 'Escape') setPicking(false);
+      if (event.key === 'Escape') doneRef.current();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -466,7 +510,7 @@ export default function PrototypeSettings({
             )}
             <span className="ps-toast-divider ps-flow-divider" />
             <div className="ps-toast-actions">
-              <button type="button" className="ps-toast-action" aria-label={picking ? 'Done' : 'Edit'} onClick={() => setPicking(p => !p)}>
+              <button type="button" className="ps-toast-action" aria-label={picking ? 'Done' : 'Edit'} onClick={() => (picking ? onDone() : setPicking(true))}>
                 {picking ? <CheckIcon /> : <PencilIcon />}
                 <span className="ps-action-label">{picking ? 'Done' : 'Edit'}</span>
               </button>
@@ -483,6 +527,10 @@ export default function PrototypeSettings({
                   <button type="button" className="ps-toast-action" aria-label="Discard" onClick={() => setDiscarding(true)}>
                     <TrashIcon />
                     <span className="ps-action-label">Discard</span>
+                  </button>
+                  <button type="button" className="ps-toast-action" aria-label="New flow" onClick={() => setCreating(true)}>
+                    <PlusIcon />
+                    <span className="ps-action-label">New flow</span>
                   </button>
                 </>
               )}
@@ -513,6 +561,8 @@ export default function PrototypeSettings({
         {discarding && (
           <DiscardDialog existing={activeFlow} onDiscard={discardFlow} onClose={() => setDiscarding(false)} />
         )}
+        {naming && <FlowDialog isDone onSave={nameFlow} onDiscard={discardPicks} onClose={() => setNaming(false)} />}
+        {creating && <FlowDialog isNew onSave={createFlow} onClose={() => setCreating(false)} />}
         {saving && (
           <FlowDialog
             existing={activeFlow}

@@ -606,6 +606,12 @@ html[data-ps-bar] body {
   gap: 8px;
 }
 
+.ps-bar-toggle-label {
+  font: 400 11.5px/1 var(--ps-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .ps-bar-toggle svg {
   flex: none;
 }
@@ -652,7 +658,9 @@ html[data-ps-bar] body {
   border-radius: 999px;
   background: transparent;
   color: inherit;
-  font: inherit;
+  font: 400 11.5px/1 var(--ps-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   text-shadow: inherit;
   cursor: pointer;
   transition: background-color 120ms ease;
@@ -712,7 +720,9 @@ html[data-ps-bar] body {
   border-radius: 8px;
   background: transparent;
   color: inherit;
-  font: inherit;
+  font: 400 11.5px/1 var(--ps-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   text-align: left;
   cursor: pointer;
 }
@@ -833,7 +843,12 @@ html[data-ps-bar] body {
 }
 
 .ps-input::placeholder {
-  color: var(--ps-muted);
+  color: color-mix(in srgb, var(--ps-muted) 50%, transparent);
+}
+
+/* Room between a dialog's text and its field. */
+.ps-dialog-body + .ps-input {
+  margin-top: 8px;
 }
 
 .ps-dialog-actions {
@@ -912,13 +927,6 @@ html[data-ps-bar] body {
   to { transform: translateY(100%); }
 }
 
-
-.ps-field-label {
-  font: 400 11.5px/16px var(--ps-mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--ps-muted);
-}
 
 /* Narrow screens: the bar keeps everything reachable by shrinking to icons.
    Labels stay available to assistive tech through each button's aria-label. */

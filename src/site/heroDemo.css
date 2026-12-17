@@ -608,6 +608,14 @@
 /* The label sits 16px from the keys, with a divider between (the bar's gap is 12). */
 .demo-flow-divider { margin: 0 4px; }
 
+/* The flow name and the Wireframe label are set like the keys. */
+.demo-flow,
+.demo-wf {
+  font: 400 11.5px/1 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .demo-key-set { display: flex; gap: 6px; }
 
 .demo-btn {

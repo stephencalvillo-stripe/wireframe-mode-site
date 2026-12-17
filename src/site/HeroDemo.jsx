@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import MockApp from './MockApp';
-import { CheckIcon, CursorArrow, DownloadIcon, PencilIcon, PenIcon, SaveIcon, TrashIcon } from './icons';
+import { CheckIcon, CursorArrow, DownloadIcon, PencilIcon, PenIcon, PlusIcon, SaveIcon, TrashIcon } from './icons';
 
 // The hero animation: an oversized mock app that plays the tool's whole flow on
 // a loop. It is a picture of the tool, not the tool, so it imports nothing from
@@ -218,7 +218,7 @@ export default function HeroDemo() {
                 <span className="demo-spacer" />
                 <div className="demo-label">
                   <span className="demo-hint" data-on={!barDone || undefined}>Click or drag to select what you want to see</span>
-                  <span className="demo-flow" data-on={barDone || undefined}>Customized view</span>
+                  <span className="demo-flow" data-on={barDone || undefined}>Revenue view</span>
                 </div>
                 <span className="demo-divider demo-flow-divider" />
                 <div className="demo-keys">
@@ -231,6 +231,7 @@ export default function HeroDemo() {
                     <span className="demo-btn" data-target="export"><DownloadIcon size={13} />Export screenshot</span>
                     <span className="demo-btn"><SaveIcon />Save</span>
                     <span className="demo-btn"><TrashIcon />Discard</span>
+                    <span className="demo-btn"><PlusIcon />New flow</span>
                   </span>
                 </div>
                 <div className="demo-tail">

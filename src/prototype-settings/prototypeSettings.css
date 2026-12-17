@@ -810,6 +810,51 @@ html[data-ps-bar] body {
   color: var(--ps-muted);
 }
 
+/* Narrow screens: the bar keeps everything reachable by shrinking to icons.
+   Labels stay available to assistive tech through each button's aria-label. */
+@media (max-width: 720px) {
+  .ps-bar {
+    gap: 8px;
+    padding: 0 8px 0 12px;
+  }
+
+  .ps-bar-hint,
+  .ps-flow-menu {
+    min-width: 0;
+  }
+
+  .ps-bar-hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ps-flow-label {
+    max-width: 34vw;
+  }
+
+  .ps-toast-divider,
+  .ps-action-label,
+  .ps-bar-toggle-label {
+    display: none;
+  }
+
+  .ps-toast-actions {
+    flex: none;
+  }
+
+  .ps-toast-action {
+    justify-content: center;
+    min-width: 30px;
+    padding: 0 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ps-bar-toggle > svg {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ps-bar {
     animation: none;

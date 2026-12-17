@@ -405,7 +405,7 @@ export default function PrototypeSettings({
             role="status"
             onMouseDown={event => event.preventDefault()}>
             {picking ? (
-              <span>Click or drag to select what you want to see</span>
+              <span className="ps-bar-hint">Click or drag to select what you want to see</span>
             ) : (
               <FlowMenu
                 label={activeFlow?.name ?? 'Customized view'}
@@ -417,23 +417,23 @@ export default function PrototypeSettings({
             )}
             <span className="ps-toast-divider" aria-hidden="true" />
             <div className="ps-toast-actions">
-              <button type="button" className="ps-toast-action" onClick={() => setPicking(p => !p)}>
+              <button type="button" className="ps-toast-action" aria-label={picking ? 'Done' : 'Edit'} onClick={() => setPicking(p => !p)}>
                 {picking ? <CheckIcon /> : <PencilIcon />}
-                {picking ? 'Done' : 'Edit'}
+                <span className="ps-action-label">{picking ? 'Done' : 'Edit'}</span>
               </button>
               {!picking && (
                 <>
-                  <button type="button" className="ps-toast-action" disabled={exporting} onClick={onExport}>
+                  <button type="button" className="ps-toast-action" aria-label="Export screenshot" disabled={exporting} onClick={onExport}>
                     <DownloadIcon />
-                    {exporting ? 'Exporting…' : 'Export screenshot'}
+                    <span className="ps-action-label">{exporting ? 'Exporting…' : 'Export screenshot'}</span>
                   </button>
-                  <button type="button" className="ps-toast-action" onClick={() => setSaving(true)}>
+                  <button type="button" className="ps-toast-action" aria-label="Save" onClick={() => setSaving(true)}>
                     <SaveIcon />
-                    Save
+                    <span className="ps-action-label">Save</span>
                   </button>
-                  <button type="button" className="ps-toast-action" onClick={() => setDiscarding(true)}>
+                  <button type="button" className="ps-toast-action" aria-label="Discard" onClick={() => setDiscarding(true)}>
                     <TrashIcon />
-                    Discard
+                    <span className="ps-action-label">Discard</span>
                   </button>
                 </>
               )}
@@ -451,7 +451,7 @@ export default function PrototypeSettings({
             <span className="ps-bar-spacer" />
             <div className="ps-bar-toggle">
               <PenIcon />
-              <span id={titleId}>Wireframe</span>
+              <span id={titleId} className="ps-bar-toggle-label">Wireframe</span>
               <Switch checked labelledBy={titleId} onToggle={onToggleWireframe} />
             </div>
           </div>

@@ -21,8 +21,6 @@
   /* Halftone: dots on white, used behind highlighted words. */
   --dots: radial-gradient(circle at 1.5px 1.5px, rgba(11, 11, 11, 0.34) 0.85px, transparent 1.15px) 0 0 / 4px 4px;
   /* Checker bites for button corners (white page showing through). */
-  --chk-a: repeating-conic-gradient(#0000 0 25%, #fff 0 50%);
-  --chk-b: repeating-conic-gradient(#fff 0 25%, #0000 0 50%);
 }
 
 *,
@@ -98,6 +96,30 @@ h1, h2, h3, p { margin: 0; }
 .nav-links a:hover { color: var(--purple); }
 .nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 
+/* The header buttons wait until the hero's own buttons have scrolled away. */
+.nav-right .btn { opacity: 0; visibility: hidden; pointer-events: none; }
+.nav-right[data-show="true"] .btn {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: glitch-in 0.55s steps(1, end) both;
+}
+.nav-right[data-show="true"] .btn + .btn { animation-delay: 0.09s; }
+
+/* Held frames, not a tween: slices of the button flicker in and shift sideways. */
+@keyframes glitch-in {
+  0%   { opacity: 0; clip-path: inset(42% 0 42% 0); transform: translateX(-7px); }
+  10%  { opacity: 1; clip-path: inset(8% 0 72% 0); transform: translateX(6px); filter: drop-shadow(-3px 0 0 var(--purple)); }
+  20%  { opacity: 0.35; clip-path: inset(62% 0 6% 0); transform: translateX(-5px) skewX(-10deg); }
+  30%  { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(4px); filter: drop-shadow(3px 0 0 var(--purple)); }
+  42%  { opacity: 0; clip-path: inset(0 0 0 0); transform: none; filter: none; }
+  52%  { opacity: 1; clip-path: inset(24% 0 38% 0); transform: translateX(-3px); }
+  64%  { opacity: 1; clip-path: inset(0 0 56% 0); transform: translateX(3px) skewX(6deg); filter: drop-shadow(-2px 0 0 var(--purple)); }
+  76%  { opacity: 0.6; clip-path: inset(0 0 0 0); transform: translateX(-1px); filter: none; }
+  88%  { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(1px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+
 /* ---------- buttons ---------- */
 
 .btn {
@@ -109,7 +131,7 @@ h1, h2, h3, p { margin: 0; }
   height: 56px;
   padding: 0 40px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--ink);
   color: #fff;
   font: 400 22px/1 var(--sans);
@@ -117,19 +139,6 @@ h1, h2, h3, p { margin: 0; }
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-/* Pixel-bitten corners. */
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    var(--chk-a) 0 0 / 8px 8px no-repeat,
-    var(--chk-b) 100% 0 / 8px 8px no-repeat,
-    var(--chk-b) 0 100% / 8px 8px no-repeat,
-    var(--chk-a) 100% 100% / 8px 8px no-repeat;
 }
 
 .btn:hover { background: #2a2a2a; }
@@ -149,7 +158,6 @@ h1, h2, h3, p { margin: 0; }
   text-transform: uppercase;
 }
 
-.btn-sm::after { display: none; }
 .btn-sm:hover { background: var(--ink); color: #fff; }
 .btn-sm.btn-primary { border-color: var(--purple); background: var(--purple); color: #fff; }
 .btn-sm.btn-primary:hover { border-color: var(--purple-deep); background: var(--purple-deep); }
@@ -591,21 +599,6 @@ h1, h2, h3, p { margin: 0; }
   50% { transform: translate(4px, 4px); }
 }
 
-/* ---------- good to know ---------- */
-
-.know {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 40px;
-  border-top: 1px solid var(--hair);
-  border-left: 1px solid var(--hair);
-  text-align: left;
-}
-
-.know div { padding: 20px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: #fff; }
-.know b { display: block; font: 400 12px/1.2 var(--mono); letter-spacing: 0.03em; text-transform: uppercase; }
-.know span { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
-
 /* ---------- final cta + footer ---------- */
 
 .final { padding: 120px 0 112px; border-top: 1px dashed var(--hair); text-align: center; }
@@ -624,7 +617,6 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 960px) {
   .how-grid, .prom-grid, .agent-grid { grid-template-columns: 1fr; }
   .agent-grid { gap: 48px; }
-  .know { grid-template-columns: repeat(2, 1fr); }
   .section { padding: 80px 0; }
   .try { padding: 48px 28px 88px; }
   .wrap { padding: 0 24px; }
@@ -637,7 +629,6 @@ h1, h2, h3, p { margin: 0; }
 }
 
 @media (max-width: 560px) {
-  .know { grid-template-columns: 1fr; }
   .how-card { min-height: 400px; padding: 22px; }
   .hero-cta .btn { width: 100%; padding: 0 20px; }
   .nav-links { display: none; }
@@ -648,4 +639,5 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ill-pen::before, .try-arrow svg { animation: none; }
+  .nav-right[data-show="true"] .btn { animation: none; }
 }

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import PrototypeSettings from '../prototype-settings/PrototypeSettings';
 import HeroDemo from './HeroDemo';
@@ -59,7 +59,24 @@ function CopyPromptButton({ className = 'btn btn-primary', label = 'Copy agent p
   );
 }
 
+// True once the hero (and its own buttons) has scrolled up under the header.
+function usePastHero() {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById('top');
+    if (!hero) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPast(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: '-56px 0px 0px 0px' },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+  return past;
+}
+
 function Nav() {
+  const pastHero = usePastHero();
   return (
     <header className="nav">
       <div className="wrap nav-in">
@@ -72,7 +89,7 @@ function Nav() {
           <a href="#agent">Add it</a>
           <a href="#why">Promises</a>
         </nav>
-        <div className="nav-right">
+        <div className="nav-right" data-show={pastHero}>
           <a className="btn btn-sm keep" href={REPO_TREE_URL} target="_blank" rel="noreferrer">Repo ↗</a>
           <CopyPromptButton className="btn btn-sm btn-primary" label="Copy prompt" copiedLabel="Copied" />
         </div>
@@ -283,15 +300,6 @@ function Why() {
             <p>Nothing in your page is moved, removed or restyled for good. Turn it off and every trace is cleaned up.</p>
           </Reveal>
         </div>
-
-        <Reveal>
-          <div className="know">
-            <div><b>React + a bundler</b><span>Developed on React 19. Vite, webpack, anything that handles CSS imports.</span></div>
-            <div><b>Modern browsers</b><span>Needs CSS @scope: Chrome 118+ and Safari 17.4+.</span></div>
-            <div><b>Desktop widths</b><span>The bar doesn’t collapse on narrow screens yet.</span></div>
-            <div><b>No iframes</b><span>Iframe contents aren’t wireframed. The frame shows as a block.</span></div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

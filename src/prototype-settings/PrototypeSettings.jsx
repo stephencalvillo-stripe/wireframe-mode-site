@@ -7,6 +7,7 @@ import { exportScreenshot } from './exportScreenshot';
 import FlowDialog from './FlowDialog';
 import DiscardDialog from './DiscardDialog';
 import FlowMenu from './FlowMenu';
+import { startCornerWatch } from './cornerSpace';
 import { derivePalette, pageTheme } from './palette';
 import { playEnter, prefersReducedMotion } from './revealEffect';
 import './prototypeSettings.css';
@@ -169,6 +170,12 @@ export default function PrototypeSettings({
     return () => host.remove();
   }, [host]);
   const titleId = useId();
+  // The pen steps left of anything the prototype fixes in the bottom-right corner.
+  const [penRight, setPenRight] = useState(16);
+  useLayoutEffect(
+    () => startCornerWatch({ bottomOffset, onChange: right => setPenRight(prev => (prev === right ? prev : right)) }),
+    [bottomOffset],
+  );
   // Picking blocks the page, so it only starts on its own when nothing is picked yet.
   const [picking, setPicking] = useState(() => flowState.picks.length === 0);
   const [exporting, setExporting] = useState(false);
@@ -368,7 +375,7 @@ export default function PrototypeSettings({
   }, [docked, fitCss]);
 
   function onToggleWireframe() {
-    const origin = { x: window.innerWidth - 32, y: window.innerHeight - bottomOffset - 16 };
+    const origin = { x: document.documentElement.clientWidth - penRight - 16, y: window.innerHeight - bottomOffset - 16 };
     const animate = !prefersReducedMotion();
     clearTimeout(closeTimer.current);
     clearTimeout(penTimer.current);
@@ -421,7 +428,7 @@ export default function PrototypeSettings({
         data-theme={theme}
         data-docked={docked}
         data-wireframe-ui=""
-        style={{ bottom: docked ? 0 : bottomOffset, '--ps-trigger-bottom': `${bottomOffset}px` }}
+        style={{ bottom: docked ? 0 : bottomOffset, '--ps-trigger-bottom': `${bottomOffset}px`, '--ps-trigger-right': `${penRight}px` }}
         onPointerDown={event => event.stopPropagation()}
         onMouseDown={event => event.stopPropagation()}
         onTouchStart={event => event.stopPropagation()}

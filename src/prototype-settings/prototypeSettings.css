@@ -397,7 +397,7 @@ html[data-ps-bar] body {
 .ps-trigger {
   /* Fixed on its own so it can keep shrinking away after the bar docks. */
   position: fixed;
-  right: 16px;
+  right: var(--ps-trigger-right, 16px);
   bottom: var(--ps-trigger-bottom, 16px);
   z-index: 0;
 }
@@ -568,6 +568,26 @@ html[data-ps-bar] body {
 
 .ps-bar[data-mode="view"] {
   --ps-toast-base: #0B0B0B;
+}
+
+/* A blurple glow rising off the bar's top edge, in both modes. It's part of the
+   bar, so it slides in and out with it, and it lets pointer events through. */
+.ps-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 88px;
+  background: linear-gradient(
+    to top,
+    rgb(83 58 253 / 0.55) 0%,
+    rgb(83 58 253 / 0.34) 22%,
+    rgb(83 58 253 / 0.17) 45%,
+    rgb(83 58 253 / 0.06) 72%,
+    rgb(83 58 253 / 0) 100%
+  );
+  pointer-events: none;
 }
 
 .ps-bar[data-closing="true"] {

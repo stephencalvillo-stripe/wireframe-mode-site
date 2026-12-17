@@ -559,19 +559,32 @@
 .demo-bar[data-state='done'] { --base: #0b0b0b; }
 .demo-stage[data-phase='leave'] .demo-bar { transition-delay: 0.3s; }
 
-/* The two states' label and keys share a cell each, so only one shows. Everything
-   sits together on the right. */
+/* The two states' label and keys take turns in the same spot. Only the shown one
+   takes up room, so the 16px beside the divider holds in both states; the other
+   waits invisibly at the same right edge (the demo's cursor measures its keys). */
 .demo-spacer { flex: 1; }
 
 .demo-label,
 .demo-keys {
-  display: grid;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .demo-label > *,
-.demo-keys > * { grid-area: 1 / 1; justify-self: end; align-self: center; transition: opacity 0.2s ease; }
+.demo-keys > * { transition: opacity 0.2s ease; }
+
 .demo-label > :not([data-on]),
-.demo-keys > :not([data-on]) { opacity: 0; }
+.demo-keys > :not([data-on]) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
 
 /* The label sits 16px from the keys, with a divider between (the bar's gap is 12). */
 .demo-flow-divider { margin: 0 4px; }

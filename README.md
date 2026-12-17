@@ -1,7 +1,10 @@
 # Wireframe mode site
 
 The marketing site for [wireframe mode](https://github.com/stephencalvillo-stripe/wireframe-mode).
-Generated from the prototype it was built in; it mounts the real tool at the bottom of the page.
+This repo owns the site. The tool it mounts at the bottom of the page is a synced copy of
+[wireframe-mode](https://github.com/stephencalvillo-stripe/wireframe-mode), which owns the tool:
+never edit `src/prototype-settings/` here. Change the tool there, push, then refresh the copy
+with `npm run sync:tool` (expects a checkout at `../wireframe-mode-tool`).
 
 ```
 npm install

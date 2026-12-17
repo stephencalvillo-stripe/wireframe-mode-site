@@ -5,7 +5,8 @@ const SCROLL_ATTR = 'data-wf-scroll';
 // beforehand and their children shifted in the clone instead.
 function markScrolled() {
   const marked = [];
-  for (const el of document.body.querySelectorAll('*')) {
+  // <body> scrolls itself while the bar is docked.
+  for (const el of [document.body, ...document.body.querySelectorAll('*')]) {
     if (el.scrollTop || el.scrollLeft) {
       el.setAttribute(SCROLL_ATTR, `${el.scrollLeft} ${el.scrollTop}`);
       marked.push(el);

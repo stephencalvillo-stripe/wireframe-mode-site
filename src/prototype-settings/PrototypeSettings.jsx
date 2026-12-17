@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { startWireframe } from './wireframeEngine';
 import { clearReveals, startCustomPicker, startPopupFollower } from './customPicker';
 import { describePick, startPickSync } from './flowPicks';
@@ -8,7 +8,7 @@ import FlowDialog from './FlowDialog';
 import DiscardDialog from './DiscardDialog';
 import FlowMenu from './FlowMenu';
 import { derivePalette, pageTheme } from './palette';
-import { prefersReducedMotion } from './revealEffect';
+import { playEnter, prefersReducedMotion } from './revealEffect';
 import './prototypeSettings.css';
 
 // Prototypes that don't pass `storageKey` share these default keys, so wireframe
@@ -329,12 +329,19 @@ export default function PrototypeSettings({
   // While the bar is up the page gives up its bottom edge: the root element is
   // marked and the CSS shrinks <body> by the reserved height. That height
   // eases in and out with the bar's slide, so no gap shows beneath the bar.
+  //
+  // <body> becomes the scroller while the bar is up, so the scroll position is
+  // handed over with it: in when the bar arrives, back out when it leaves.
+  const carriedScroll = useRef(null);
   useLayoutEffect(() => {
     if (!docked) return undefined;
     const root = document.documentElement;
+    carriedScroll.current = window.scrollY;
     return () => {
+      const scrolled = document.body.scrollTop;
       delete root.dataset.psBar;
       root.style.removeProperty('--ps-bar-h');
+      if (scrolled) window.scrollTo({ top: scrolled, behavior: 'instant' });
     };
   }, [docked]);
   useLayoutEffect(() => {
@@ -342,6 +349,10 @@ export default function PrototypeSettings({
     const root = document.documentElement;
     root.dataset.psBar = enabled ? 'on' : 'closing';
     root.style.setProperty('--ps-bar-h', enabled ? `${BAR_HEIGHT}px` : '0px');
+    if (carriedScroll.current !== null) {
+      if (carriedScroll.current) document.body.scrollTo({ top: carriedScroll.current, behavior: 'instant' });
+      carriedScroll.current = null;
+    }
   }, [docked, enabled]);
 
   // Elements the page sizes to the full viewport (h-screen, 100vh) are listed
@@ -369,13 +380,32 @@ export default function PrototypeSettings({
       setPenPopIn(animate);
       closeTimer.current = setTimeout(() => setClosing(false), BAR_EXIT_MS);
     } else {
-      dissolve.current.intro = origin;
-      setClosing(false);
-      setPenPopIn(false);
-      setPenLeaving(animate);
-      penTimer.current = setTimeout(() => setPenLeaving(false), PEN_EXIT_MS);
       // Left alone when turning off, so the bar doesn't change as it slides away.
-      setPicking(picks.length === 0);
+      const showBar = () => {
+        setClosing(false);
+        setPenPopIn(false);
+        setPenLeaving(animate);
+        setPicking(picks.length === 0);
+        penTimer.current = setTimeout(() => setPenLeaving(false), PEN_EXIT_MS);
+      };
+      // Where the browser can, the real page is held still while a ring reveals
+      // the wireframe built underneath it.
+      const entered = animate && playEnter({
+        origin,
+        color: (palette ?? derivePalette()).accent ?? '#675DFF',
+        getPaths: () => wireframe.current?.getPaths() ?? [],
+        setup: () => {
+          flushSync(() => {
+            showBar();
+            setSettings(prev => ({ ...prev, enabled: true }));
+          });
+          // The first frame is what gets revealed.
+          wireframe.current?.drawNow();
+        },
+      });
+      if (entered) return;
+      dissolve.current.intro = origin;
+      showBar();
     }
     setSettings(prev => ({ ...prev, enabled: !prev.enabled }));
   }
@@ -415,7 +445,8 @@ export default function PrototypeSettings({
                 onSelect={selectFlow}
               />
             )}
-            <span className="ps-toast-divider" aria-hidden="true" />
+            {/* The keys sit beside the Wireframe switch, not the flow name. */}
+            <span className="ps-bar-spacer" />
             <div className="ps-toast-actions">
               <button type="button" className="ps-toast-action" aria-label={picking ? 'Done' : 'Edit'} onClick={() => setPicking(p => !p)}>
                 {picking ? <CheckIcon /> : <PencilIcon />}
@@ -448,7 +479,7 @@ export default function PrototypeSettings({
                 </button>
               )}
             </div>
-            <span className="ps-bar-spacer" />
+            <span className="ps-toast-divider" aria-hidden="true" />
             <div className="ps-bar-toggle">
               <PenIcon />
               <span id={titleId} className="ps-bar-toggle-label">Wireframe</span>

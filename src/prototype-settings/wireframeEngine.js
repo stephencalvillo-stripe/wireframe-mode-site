@@ -263,7 +263,9 @@ export function startWireframe({ palette, keep: initialKeep = '', intro }) {
   canvas.className = 'wf-canvas';
   canvas.setAttribute('data-wireframe-ui', '');
   canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
+  // On <html>, like the effect canvas: inside <body> its 100vh height would make
+  // the docked bar's shorter body scroll by the bar's height.
+  document.documentElement.appendChild(canvas);
   const ctx = canvas.getContext('2d');
   const measureCtx = document.createElement('canvas').getContext('2d');
   const range = document.createRange();
@@ -546,6 +548,18 @@ export function startWireframe({ palette, keep: initialKeep = '', intro }) {
     if (settleFrames > 0) frame = requestAnimationFrame(tick);
   }
 
+  // Draws now rather than on the next frame, for callers that need the picture
+  // before the page paints again (animation frames don't run while a view
+  // transition waits on its update).
+  function drawNow() {
+    if (stopped) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    nextTickAt = 0;
+    settleFrames = Math.max(settleFrames, SETTLE_FRAMES);
+    tick();
+  }
+
   function schedule(frames = SETTLE_FRAMES) {
     if (stopped) return;
     settleFrames = Math.max(settleFrames, frames);
@@ -693,5 +707,5 @@ export function startWireframe({ palette, keep: initialKeep = '', intro }) {
     }
   }
 
-  return { stop: stopWireframe, setKeep };
+  return { stop: stopWireframe, setKeep, drawNow, getPaths: currentShapes };
 }

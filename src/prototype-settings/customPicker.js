@@ -133,11 +133,19 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
 
   function onPointerDown(event) {
     if (event.button !== 0 || isUi(event.target)) return;
-    drag = { x: event.clientX, y: event.clientY, currentX: event.clientX, currentY: event.clientY, marquee: null, candidates: [], previewed: [], frame: 0 };
+    // A drag that never saw its release (let go over an iframe, another app, or
+    // after switching windows) must not leave its box behind.
+    endDrag();
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, currentX: event.clientX, currentY: event.clientY, marquee: null, candidates: [], previewed: [], frame: 0 };
   }
 
   function onPointerMove(event) {
-    if (!drag) return;
+    if (!drag || event.pointerId !== drag.id) return;
+    // Moving with the button up means the release was missed; treat it as the release.
+    if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
+      onPointerUp(event);
+      return;
+    }
     drag.currentX = event.clientX;
     drag.currentY = event.clientY;
     if (!drag.marquee) {
@@ -163,7 +171,8 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
     return targets;
   }
 
-  function onPointerUp() {
+  function onPointerUp(event) {
+    if (drag && event.pointerId !== drag.id) return;
     if (!drag?.marquee) {
       endDrag();
       return;
@@ -174,6 +183,12 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
     const targets = endDrag();
     if (targets.length) onSelect(targets);
   }
+
+  // Switching windows or pressing Escape abandons the selection without picking.
+  const cancelDrag = () => { endDrag(); };
+  const onKeyDown = event => {
+    if (event.key === 'Escape' && drag) cancelDrag();
+  };
 
   function onClick(event) {
     if (suppressClick) {
@@ -197,7 +212,10 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
   window.addEventListener('pointerdown', onPointerDown, true);
   window.addEventListener('pointermove', onPointerMove, true);
   window.addEventListener('pointerup', onPointerUp, true);
-  window.addEventListener('pointercancel', endDrag, true);
+  window.addEventListener('pointercancel', cancelDrag, true);
+  window.addEventListener('blur', cancelDrag);
+  window.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('visibilitychange', cancelDrag);
   for (const type of SWALLOWED_EVENTS) window.addEventListener(type, swallow, true);
 
   return function stopCustomPicker() {
@@ -207,7 +225,10 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
     window.removeEventListener('pointerdown', onPointerDown, true);
     window.removeEventListener('pointermove', onPointerMove, true);
     window.removeEventListener('pointerup', onPointerUp, true);
-    window.removeEventListener('pointercancel', endDrag, true);
+    window.removeEventListener('pointercancel', cancelDrag, true);
+    window.removeEventListener('blur', cancelDrag);
+    window.removeEventListener('keydown', onKeyDown, true);
+    document.removeEventListener('visibilitychange', cancelDrag);
     for (const type of SWALLOWED_EVENTS) window.removeEventListener(type, swallow, true);
     endDrag();
     setPreview(null);

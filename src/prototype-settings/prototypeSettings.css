@@ -160,6 +160,11 @@ html[data-wf-custom="on"]:has(.ps-marquee) body * {
   z-index: 2147483000;
 }
 
+/* The outline canvas stays under the grayscale overlay, as it did in <body>. */
+.wf-canvas {
+  z-index: 2147482999;
+}
+
 /* ── Grayscale ─────────────────────────────────────────────────────────────
    A backdrop filter leaves layout and fixed positioning untouched, and the
    settings control above it keeps its color. */
@@ -171,6 +176,61 @@ html[data-wf-custom="on"]:has(.ps-marquee) body * {
   z-index: 2147483000;
   -webkit-backdrop-filter: grayscale(1);
   backdrop-filter: grayscale(1);
+}
+
+/* ── Entering wireframe ────────────────────────────────────────────────────
+   The real page is snapshotted, the wireframe is built underneath, and a ring
+   expanding from the pen button reveals it (see `playEnter`): the page only
+   turns into a wireframe where the ring has passed. The bar and the outline
+   canvas get layers of their own so they stay live. */
+
+@property --ps-enter-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+html[data-ps-entering] .ps-ui { view-transition-name: ps-ui; }
+html[data-ps-entering] .wf-fx { view-transition-name: ps-fx; }
+
+html[data-ps-entering]::view-transition-group(*) {
+  animation: none;
+}
+
+html[data-ps-entering]::view-transition-old(*),
+html[data-ps-entering]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes ps-enter-ring {
+  from { --ps-enter-r: 0px; }
+  to { --ps-enter-r: var(--ps-enter-reach); }
+}
+
+html[data-ps-entering]::view-transition-old(ps-ui),
+html[data-ps-entering]::view-transition-old(ps-fx) {
+  display: none;
+}
+
+html[data-ps-entering]::view-transition-new(root) {
+  z-index: 1;
+  --ps-enter-r: 0px;
+  animation: ps-enter-ring 720ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--ps-enter-x) var(--ps-enter-y),
+    #000 calc(var(--ps-enter-r) - 240px),
+    rgb(0 0 0 / 0.85) calc(var(--ps-enter-r) - 150px),
+    rgb(0 0 0 / 0.45) calc(var(--ps-enter-r) - 70px),
+    transparent var(--ps-enter-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--ps-enter-x) var(--ps-enter-y),
+    #000 calc(var(--ps-enter-r) - 240px),
+    rgb(0 0 0 / 0.85) calc(var(--ps-enter-r) - 150px),
+    rgb(0 0 0 / 0.45) calc(var(--ps-enter-r) - 70px),
+    transparent var(--ps-enter-r)
+  );
 }
 
 /* ── Leaving wireframe ─────────────────────────────────────────────────────
@@ -200,7 +260,8 @@ html[data-ps-leaving]::view-transition-new(*) {
 
 /* The ring contracting into the pen button. A CSS animation (rather than a
    scripted one) is what keeps the transition alive until it has played out.
-   Ease-in on the progress is the dissolve's ease-out run backward. */
+   Ease-in (quadratic) on the progress: gentler than the dissolve's ease-out run
+   backward, whose slow start reads as a hang before anything moves. */
 @keyframes ps-leave-ring {
   from { --ps-leave-r: var(--ps-leave-start); }
   to { --ps-leave-r: 0px; }
@@ -214,7 +275,7 @@ html[data-ps-leaving]::view-transition-old(ps-fx) {
 html[data-ps-leaving]::view-transition-old(root) {
   z-index: 1;
   --ps-leave-r: var(--ps-leave-start);
-  animation: ps-leave-ring 720ms cubic-bezier(0.32, 0, 0.67, 0) both;
+  animation: ps-leave-ring 720ms cubic-bezier(0.11, 0, 0.5, 0) both;
   -webkit-mask-image: radial-gradient(
     circle at var(--ps-leave-x) var(--ps-leave-y),
     #000 calc(var(--ps-leave-r) - 240px),
@@ -257,7 +318,11 @@ html[data-ps-bar="closing"] {
 html[data-ps-bar] body {
   height: calc(100vh - var(--ps-bar-h)) !important;
   min-height: 0 !important;
-  overflow: hidden;
+  /* Layout containment keeps <body>'s overflow from reaching the viewport, so <body>
+     itself is the scroller. Pages that scroll as a document keep scrolling above the
+     bar; app-style pages that fit never show a scrollbar. */
+  overflow-x: hidden;
+  overflow-y: auto;
   contain: layout;
 }
 

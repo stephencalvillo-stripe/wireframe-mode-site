@@ -186,11 +186,66 @@ export function playLeave({ getPaths, origin, color, teardown, onDone }) {
     .then(() => {
       const started = performance.now();
       // The outlines follow the same curve as the snapshot's ring in the CSS
-      // (`ps-leave-ring`): 1 - t³ is the dissolve's ease-out run backward.
-      const front = t => reach * (1 - t ** 3);
+      // (`ps-leave-ring`): quadratic ease-in on the ring's progress.
+      const front = t => reach * (1 - t ** 2);
       const step = now => {
         const t = Math.min((now - started) / DURATION_MS, 1);
         painter?.paint(front(t));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    })
+    .catch(() => {});
+
+  transition.finished.finally(() => {
+    cleanup();
+    onDone?.();
+  });
+  return true;
+}
+
+/**
+ * Turns wireframe on without the page ever showing half-converted. The browser
+ * snapshots the real page, `setup()` builds the wireframe underneath (and
+ * draws its first frame), and the wireframe is revealed by a
+ * ring expanding from `origin` over the real page. It is `playLeave` in the
+ * other direction, with the same feathered edge and outlines.
+ *
+ * @returns whether it started; when false, `setup` has not been called
+ */
+export function playEnter({ getPaths, origin, color, setup, onDone }) {
+  if (!document.startViewTransition) return false;
+
+  const root = document.documentElement;
+  root.setAttribute('data-ps-entering', '');
+  root.style.setProperty('--ps-enter-x', `${origin.x}px`);
+  root.style.setProperty('--ps-enter-y', `${origin.y}px`);
+  const reach = reachFrom(origin);
+  root.style.setProperty('--ps-enter-reach', `${reach}px`);
+  let painter = null;
+  let frame = 0;
+
+  function cleanup() {
+    cancelAnimationFrame(frame);
+    painter?.fx.remove();
+    root.removeAttribute('data-ps-entering');
+    root.style.removeProperty('--ps-enter-x');
+    root.style.removeProperty('--ps-enter-y');
+    root.style.removeProperty('--ps-enter-reach');
+  }
+
+  const transition = document.startViewTransition(() => {
+    setup();
+    painter = createPainter({ getPaths, origin, color, outlinesOnly: true });
+    painter.paint(0);
+  });
+
+  transition.ready
+    .then(() => {
+      const started = performance.now();
+      const step = now => {
+        const t = Math.min((now - started) / DURATION_MS, 1);
+        painter?.paint(reach * easeOut(t));
         if (t < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);

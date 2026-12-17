@@ -265,13 +265,18 @@ html[data-ps-bar] body {
 
 .ps-ui {
   --ps-bg: #FFFFFF;
-  --ps-border: #E3E8EE;
-  --ps-text: #353A44;
-  --ps-muted: #6A7383;
-  --ps-hover: #F6F8FA;
-  --ps-track: #C1C9D2;
+  /* Ink and purple, with hairlines and pill buttons, to match the project's site. */
+  --ps-ink: #0B0B0B;
+  --ps-border: #CFCFCF;
+  --ps-text: #0B0B0B;
+  --ps-muted: #565656;
+  --ps-hover: #F4F3FF;
+  --ps-track: #C9C9C9;
   --ps-accent: #675DFF;
-  --ps-shadow: 0 15px 35px rgba(48, 49, 61, 0.08), 0 5px 15px rgba(0, 0, 0, 0.12);
+  --ps-accent-deep: #4A40E0;
+  --ps-shadow: 0 15px 35px rgba(11, 11, 11, 0.08), 0 5px 15px rgba(0, 0, 0, 0.12);
+  /* Button labels. Hosts that load a mono face of their own get it; the rest get the system one. */
+  --ps-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   position: fixed;
   right: 16px;
@@ -284,12 +289,14 @@ html[data-ps-bar] body {
 
 .ps-ui[data-theme="dark"] {
   --ps-bg: #171719;
-  --ps-border: #2C2C30;
-  --ps-text: #D3D3D3;
+  --ps-ink: #EDEDED;
+  --ps-border: #3A3A40;
+  --ps-text: #EDEDED;
   --ps-muted: #A0A0AA;
-  --ps-hover: #1E1E21;
+  --ps-hover: #26253A;
   --ps-track: #565656;
-  --ps-accent: #706AE7;
+  --ps-accent: #7F76FF;
+  --ps-accent-deep: #675DFF;
   --ps-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -305,18 +312,18 @@ html[data-ps-bar] body {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--ps-border);
+  border: 1px solid var(--ps-ink);
   border-radius: 999px;
   background: var(--ps-bg);
-  color: var(--ps-muted);
+  color: var(--ps-ink);
   box-shadow: var(--ps-shadow);
   cursor: pointer;
   transition: color 120ms ease, background-color 120ms ease;
 }
 
 .ps-trigger:hover {
-  background: var(--ps-hover);
-  color: var(--ps-text);
+  background: var(--ps-ink);
+  color: var(--ps-bg);
 }
 
 /* While wireframe is off the pen idles quietly: a faint purple spark orbits the
@@ -470,12 +477,12 @@ html[data-ps-bar] body {
 @property --ps-toast-base {
   syntax: '<color>';
   inherits: true;
-  initial-value: #4F46E5;
+  initial-value: #675DFF;
 }
 
 .ps-bar {
-  /* Purple while editing (picking), dark slate once done. */
-  --ps-toast-base: #4F46E5;
+  /* Purple while editing (picking), ink once done. */
+  --ps-toast-base: #675DFF;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -495,7 +502,7 @@ html[data-ps-bar] body {
 }
 
 .ps-bar[data-mode="view"] {
-  --ps-toast-base: #2F3745;
+  --ps-toast-base: #0B0B0B;
 }
 
 .ps-bar[data-closing="true"] {
@@ -548,11 +555,11 @@ html[data-ps-bar] body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 24px;
-  margin: 0 -6px;
-  padding: 0 6px;
+  height: 28px;
+  margin: 0 -8px;
+  padding: 0 8px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 999px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -594,7 +601,7 @@ html[data-ps-bar] body {
   padding: 4px;
   overflow-y: auto;
   border: 1px solid var(--ps-border);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--ps-bg);
   color: var(--ps-text);
   font-weight: 400;
@@ -610,9 +617,9 @@ html[data-ps-bar] body {
   align-items: center;
   gap: 6px;
   min-height: 28px;
-  padding: 0 8px 0 4px;
+  padding: 0 10px 0 4px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 8px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -653,13 +660,15 @@ html[data-ps-bar] body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 26px;
-  padding: 0 10px;
+  height: 28px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
   color: inherit;
-  font: inherit;
+  font: 400 11.5px/1 var(--ps-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: background-color 120ms ease, opacity 120ms ease;
 }
@@ -693,17 +702,18 @@ html[data-ps-bar] body {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(11, 11, 11, 0.4);
   animation: ps-fade-in 140ms ease-out;
 }
 
 .ps-dialog {
   display: grid;
   gap: 8px;
-  width: 340px;
-  padding: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
   border: 1px solid var(--ps-border);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--ps-bg);
   box-shadow: var(--ps-shadow);
   animation: ps-popover-in 160ms cubic-bezier(0.2, 0, 0.1, 1);
@@ -711,9 +721,10 @@ html[data-ps-bar] body {
 
 .ps-dialog-title {
   margin: 0 0 4px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 24px;
 }
 
 .ps-dialog-body {
@@ -723,10 +734,10 @@ html[data-ps-bar] body {
 }
 
 .ps-input {
-  height: 32px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0 12px;
   border: 1px solid var(--ps-border);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--ps-bg);
   color: inherit;
   font: inherit;
@@ -744,19 +755,22 @@ html[data-ps-bar] body {
 }
 
 .ps-button {
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--ps-border);
-  border-radius: 6px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--ps-ink);
+  border-radius: 999px;
   background: var(--ps-bg);
-  color: inherit;
-  font: inherit;
-  font-weight: 500;
+  color: var(--ps-ink);
+  font: 400 12px/1 var(--ps-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
 .ps-button:hover:not(:disabled) {
-  background: var(--ps-hover);
+  background: var(--ps-ink);
+  color: var(--ps-bg);
 }
 
 .ps-button--start {
@@ -770,7 +784,9 @@ html[data-ps-bar] body {
 }
 
 .ps-button--primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ps-accent) 88%, #000000);
+  border-color: var(--ps-accent-deep);
+  background: var(--ps-accent-deep);
+  color: #FFFFFF;
 }
 
 .ps-button--danger {
@@ -780,7 +796,9 @@ html[data-ps-bar] body {
 }
 
 .ps-button--danger:hover:not(:disabled) {
-  background: color-mix(in srgb, #DF1B41 88%, #000000);
+  border-color: #B3132F;
+  background: #B3132F;
+  color: #FFFFFF;
 }
 
 .ps-button:disabled {
@@ -844,7 +862,7 @@ html[data-ps-bar] body {
 
   .ps-toast-action {
     justify-content: center;
-    min-width: 30px;
+    min-width: 28px;
     padding: 0 7px;
   }
 }

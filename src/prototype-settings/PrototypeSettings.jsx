@@ -392,7 +392,7 @@ export default function PrototypeSettings({
       // the wireframe built underneath it.
       const entered = animate && playEnter({
         origin,
-        color: (palette ?? derivePalette()).accent ?? '#675DFF',
+        color: (palette ?? derivePalette()).accent ?? '#533AFD',
         getPaths: () => wireframe.current?.getPaths() ?? [],
         setup: () => {
           flushSync(() => {
@@ -434,19 +434,21 @@ export default function PrototypeSettings({
             data-closing={!enabled}
             role="status"
             onMouseDown={event => event.preventDefault()}>
-            {picking ? (
-              <span className="ps-bar-hint">Click or drag to select what you want to see</span>
-            ) : (
-              <FlowMenu
-                label={activeFlow?.name ?? 'Customized view'}
-                flows={flows}
-                defaultLabel={defaultFlowLabel}
-                selected={activeFlow ? activeFlow.id : picks.length === 0 ? '' : null}
-                onSelect={selectFlow}
-              />
-            )}
-            {/* The keys sit beside the Wireframe switch, not the flow name. */}
+            {picking && <span className="ps-bar-hint">Click or drag to select what you want to see</span>}
+            {/* Everything else sits together on the right, beside the Wireframe switch. */}
             <span className="ps-bar-spacer" />
+            {!picking && (
+              <>
+                <FlowMenu
+                  label={activeFlow?.name ?? 'Customized view'}
+                  flows={flows}
+                  defaultLabel={defaultFlowLabel}
+                  selected={activeFlow ? activeFlow.id : picks.length === 0 ? '' : null}
+                  onSelect={selectFlow}
+                />
+                <span className="ps-toast-divider ps-flow-divider" />
+              </>
+            )}
             <div className="ps-toast-actions">
               <button type="button" className="ps-toast-action" aria-label={picking ? 'Done' : 'Edit'} onClick={() => setPicking(p => !p)}>
                 {picking ? <CheckIcon /> : <PencilIcon />}

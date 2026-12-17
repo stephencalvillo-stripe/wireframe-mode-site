@@ -275,7 +275,7 @@ export function startWireframe({ palette, keep: initialKeep = '', intro }) {
   let stopped = false;
   let pendingIntro = intro && !prefersReducedMotion() ? intro : null;
   let reveal = null;
-  const accent = palette.accent ?? '#675DFF';
+  const accent = palette.accent ?? '#533AFD';
   const currentShapes = () => [blocks, darkBlocks];
   const bgLuminance = luminance(palette.bg);
   // Lets CSS pick, e.g., the Custom cursor that reads on this surface.

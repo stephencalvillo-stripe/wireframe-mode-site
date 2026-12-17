@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import MockApp from './MockApp';
-import { ChevronDown, CursorArrow, DownloadIcon, PenIcon } from './icons';
+import { CheckIcon, CursorArrow, DownloadIcon, PencilIcon, PenIcon, SaveIcon, TrashIcon } from './icons';
 
 // The hero animation: an oversized mock app that plays the tool's whole flow on
 // a loop. It is a picture of the tool, not the tool, so it imports nothing from
@@ -206,20 +206,29 @@ export default function HeroDemo() {
               />
 
               <div className="demo-bar" data-up={wireOn || undefined} data-state={barDone ? 'done' : 'pick'} aria-hidden="true">
-                <span className="demo-brand">
-                  <PenIcon size={22} />
+                <div className="demo-bar-left">
+                  <span className="demo-hint" data-on={!barDone || undefined}>Click or drag to select what you want to see</span>
+                </div>
+                <span className="demo-flow" data-on={barDone || undefined}>Customized view</span>
+                <span className="demo-divider demo-flow-divider" data-on={barDone || undefined} />
+                <div className="demo-keys">
+                  <span className="demo-key-set" data-on={!barDone || undefined}>
+                    <span className="demo-btn" data-target="done"><CheckIcon size={13} />Done</span>
+                    <span className="demo-btn" data-dim>Reset</span>
+                  </span>
+                  <span className="demo-key-set" data-on={barDone || undefined}>
+                    <span className="demo-btn"><PencilIcon />Edit</span>
+                    <span className="demo-btn" data-target="export"><DownloadIcon size={13} />Export screenshot</span>
+                    <span className="demo-btn"><SaveIcon />Save</span>
+                    <span className="demo-btn"><TrashIcon />Discard</span>
+                  </span>
+                </div>
+                <span className="demo-divider" />
+                <span className="demo-wf">
+                  <PenIcon size={14} />
                   Wireframe
+                  <span className="demo-switch" data-target="switch" data-on={wireOn || undefined}><i /></span>
                 </span>
-                <span className="demo-flow">Default <ChevronDown /></span>
-                <span className="demo-hint">
-                  {barDone ? 'Picks saved. The prototype is live.' : 'Click or drag to bring back real UI'}
-                </span>
-                <span className="demo-btn" data-target="export">
-                  <DownloadIcon size={16} />
-                  Export screenshot
-                </span>
-                <span className="demo-btn demo-btn-main" data-target="done">{barDone ? 'Edit picks' : 'Done'}</span>
-                <span className="demo-switch" data-target="switch" data-on={wireOn || undefined}><i /></span>
               </div>
 
               <div className="demo-png" data-run={phase === 'export' || undefined} style={{ left: points.pngX }}>

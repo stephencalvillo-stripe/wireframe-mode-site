@@ -108,18 +108,11 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
         >
-          <a className="announce" href={README_URL} target="_blank" rel="noreferrer">
-            <span>“Hi-fi in, lo-fi out”: wireframe mode for any React UI</span>
-            <span>Read the README →</span>
-          </a>
           <h1>
             <span className="cell">Hi-fi prototype.</span>
             <br />
             <span className="cell dots">Lo-fi conversation.</span>
           </h1>
-          <p className="hero-sub">
-            One pen button wireframes any React prototype, then <u>brings back only what you want to discuss.</u>
-          </p>
           <div className="hero-cta">
             <CopyPromptButton />
             <a className="btn" href={REPO_TREE_URL} target="_blank" rel="noreferrer">
@@ -160,8 +153,8 @@ function How() {
         <div className="how-grid">
           <Reveal className="how-card">
             <span className="how-n">01</span>
-            <h3>Click the pen</h3>
-            <p>One button in the bottom corner. It idles with a faint purple spark so people find it without a tour.</p>
+            <h3>One click</h3>
+            <p>Once installed, a single pen button icon is all that is seen at first.</p>
             <div className="ill">
               <span className="ill-pen"><PenIcon size={44} strokeWidth={1.6} /></span>
             </div>
@@ -170,7 +163,7 @@ function How() {
           <Reveal className="how-card" delay={0.08}>
             <span className="how-n">02</span>
             <h3>Instant lo-fi</h3>
-            <p>Text, icons and media become blocks. Borders even out. Layout never moves a pixel.</p>
+            <p>Once clicked, text, icons, and media become blocks. Still interactive and the layout never moves a pixel.</p>
             <div className="ill">
               <div className="ill-split">
                 <div className="ill-rows is-color"><i /><i /><i /><i /></div>
@@ -182,8 +175,8 @@ function How() {
 
           <Reveal className="how-card" delay={0.04}>
             <span className="how-n">03</span>
-            <h3>Drag to bring back what matters</h3>
-            <p>Click or drag over content to restore it at full fidelity. Menus opened from picked buttons show up too.</p>
+            <h3>Bring back what matters</h3>
+            <p>Click or drag over content to restore it at full fidelity. A single element or whole screens.</p>
             <div className="ill">
               <div className="ill-pick">
                 <i className="b" style={{ left: '4%', top: '2%', width: '38%', height: '26%' }} />

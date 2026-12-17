@@ -106,8 +106,8 @@ html[data-wireframe="on"] body {
 /* Purple pen nib (Lucide "pen-tool") filled with black at 80% inside (white on a
    light surface), with a soft glow. The image has room around it for the glow, and the hotspot is the nib's tip at the top left. */
 html[data-wf-custom="on"] {
-  --wf-pen-cursor-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%23675DFF' flood-opacity='0.7'/%3E%3C/filter%3E%3Cg filter='url(%23g)' transform='translate(4 4)' fill='none' stroke='%23675DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' fill-opacity='0.8' d='M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z'/%3E%3Cpath fill='%23000' fill-opacity='0.8' d='m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18'/%3E%3Cpath d='m2.3 2.3 7.286 7.286'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/g%3E%3C/svg%3E");
-  --wf-pen-cursor-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%23675DFF' flood-opacity='0.7'/%3E%3C/filter%3E%3Cg filter='url(%23g)' transform='translate(4 4)' fill='none' stroke='%23675DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z'/%3E%3Cpath fill='%23fff' d='m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18'/%3E%3Cpath d='m2.3 2.3 7.286 7.286'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --wf-pen-cursor-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%23533AFD' flood-opacity='0.7'/%3E%3C/filter%3E%3Cg filter='url(%23g)' transform='translate(4 4)' fill='none' stroke='%23533AFD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' fill-opacity='0.8' d='M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z'/%3E%3Cpath fill='%23000' fill-opacity='0.8' d='m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18'/%3E%3Cpath d='m2.3 2.3 7.286 7.286'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --wf-pen-cursor-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%23533AFD' flood-opacity='0.7'/%3E%3C/filter%3E%3Cg filter='url(%23g)' transform='translate(4 4)' fill='none' stroke='%23533AFD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z'/%3E%3Cpath fill='%23fff' d='m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18'/%3E%3Cpath d='m2.3 2.3 7.286 7.286'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/g%3E%3C/svg%3E");
   --wf-pen-cursor: var(--wf-pen-cursor-dark);
 }
 
@@ -141,9 +141,9 @@ html[data-wf-custom="on"][data-wf-surface="light"] body [data-wireframe-tone="da
   z-index: 2147483000;
   pointer-events: none;
   box-sizing: border-box;
-  border: 1px solid #675DFF;
+  border: 1px solid #533AFD;
   border-radius: 2px;
-  background: rgb(103 93 255 / 0.1);
+  background: rgb(83 58 253 / 0.1);
 }
 
 html[data-wf-custom="on"]:has(.ps-marquee) body * {
@@ -337,8 +337,8 @@ html[data-ps-bar] body {
   --ps-muted: #565656;
   --ps-hover: #F4F3FF;
   --ps-track: #C9C9C9;
-  --ps-accent: #675DFF;
-  --ps-accent-deep: #4A40E0;
+  --ps-accent: #533AFD;
+  --ps-accent-deep: #4434D4;
   --ps-shadow: 0 15px 35px rgba(11, 11, 11, 0.08), 0 5px 15px rgba(0, 0, 0, 0.12);
   /* Button labels. Hosts that load a mono face of their own get it; the rest get the system one. */
   --ps-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -360,8 +360,8 @@ html[data-ps-bar] body {
   --ps-muted: #A0A0AA;
   --ps-hover: #26253A;
   --ps-track: #565656;
-  --ps-accent: #7F76FF;
-  --ps-accent-deep: #675DFF;
+  --ps-accent: #7D6FFF;
+  --ps-accent-deep: #533AFD;
   --ps-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -542,12 +542,12 @@ html[data-ps-bar] body {
 @property --ps-toast-base {
   syntax: '<color>';
   inherits: true;
-  initial-value: #675DFF;
+  initial-value: #533AFD;
 }
 
 .ps-bar {
   /* Purple while editing (picking), ink once done. */
-  --ps-toast-base: #675DFF;
+  --ps-toast-base: #533AFD;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -591,7 +591,7 @@ html[data-ps-bar] body {
 }
 
 .ps-bar .ps-switch[aria-checked="true"] {
-  background: #8F86FF;
+  background: #A79BFF;
 }
 
 .ps-bar .ps-switch:focus-visible {
@@ -608,6 +608,11 @@ html[data-ps-bar] body {
 .ps-toast-actions {
   display: flex;
   gap: 6px;
+}
+
+/* The flow name sits 16px from the keys, with a divider between (the bar's gap is 12). */
+.ps-flow-divider {
+  margin: 0 4px;
 }
 
 /* The flow name as a menu. It reads as the bar's label until hovered, and the

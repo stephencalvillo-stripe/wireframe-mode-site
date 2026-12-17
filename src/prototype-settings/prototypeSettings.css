@@ -610,7 +610,7 @@ html[data-ps-bar] body {
   gap: 6px;
 }
 
-/* The flow name sits 16px from the keys, with a divider between (the bar's gap is 12). */
+/* The hint or flow name sits 16px from the keys, with a divider between (the bar's gap is 12). */
 .ps-flow-divider {
   margin: 0 4px;
 }

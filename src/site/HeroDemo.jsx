@@ -206,11 +206,12 @@ export default function HeroDemo() {
               />
 
               <div className="demo-bar" data-up={wireOn || undefined} data-state={barDone ? 'done' : 'pick'} aria-hidden="true">
-                <div className="demo-bar-left">
+                <span className="demo-spacer" />
+                <div className="demo-label">
                   <span className="demo-hint" data-on={!barDone || undefined}>Click or drag to select what you want to see</span>
+                  <span className="demo-flow" data-on={barDone || undefined}>Customized view</span>
                 </div>
-                <span className="demo-flow" data-on={barDone || undefined}>Customized view</span>
-                <span className="demo-divider demo-flow-divider" data-on={barDone || undefined} />
+                <span className="demo-divider demo-flow-divider" />
                 <div className="demo-keys">
                   <span className="demo-key-set" data-on={!barDone || undefined}>
                     <span className="demo-btn" data-target="done"><CheckIcon size={13} />Done</span>

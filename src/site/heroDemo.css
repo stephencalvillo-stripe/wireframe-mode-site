@@ -559,25 +559,21 @@
 .demo-bar[data-state='done'] { --base: #0b0b0b; }
 .demo-stage[data-phase='leave'] .demo-bar { transition-delay: 0.3s; }
 
-/* The two states' left side and keys share a cell, so only one shows. */
-.demo-bar-left,
+/* The two states' label and keys share a cell each, so only one shows. Everything
+   sits together on the right. */
+.demo-spacer { flex: 1; }
+
+.demo-label,
 .demo-keys {
   display: grid;
 }
 
-.demo-bar-left { flex: 1; min-width: 0; }
-.demo-bar-left > *,
-.demo-keys > * { grid-area: 1 / 1; transition: opacity 0.2s ease; }
-.demo-bar-left > * { align-self: center; justify-self: start; }
-.demo-keys > * { justify-self: end; }
-.demo-bar-left > :not([data-on]),
+.demo-label > *,
+.demo-keys > * { grid-area: 1 / 1; justify-self: end; align-self: center; transition: opacity 0.2s ease; }
+.demo-label > :not([data-on]),
 .demo-keys > :not([data-on]) { opacity: 0; }
 
-/* The flow name sits 16px from the keys, with a divider between (the bar's gap is 12). */
-.demo-flow,
-.demo-flow-divider { transition: opacity 0.2s ease; }
-.demo-flow:not([data-on]),
-.demo-flow-divider:not([data-on]) { opacity: 0; }
+/* The label sits 16px from the keys, with a divider between (the bar's gap is 12). */
 .demo-flow-divider { margin: 0 4px; }
 
 .demo-key-set { display: flex; gap: 6px; }

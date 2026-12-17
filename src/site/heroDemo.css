@@ -632,6 +632,23 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
+/* The switch and its divider only show once done, as in the tool: while picking,
+   Done is the way out. They leave the flow (so the keys move over) and fade. */
+.demo-tail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.demo-bar[data-state='pick'] .demo-tail {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  bottom: 0;
+  opacity: 0;
+}
+
 .demo-wf {
   display: inline-flex;
   align-items: center;
@@ -661,10 +678,6 @@
 
 .demo-switch[data-on] { background: #533afd; }
 .demo-switch[data-on] i { transform: translateX(12px); }
-/* On the blurple bar (picking) a blurple switch would vanish, so it inverts. */
-.demo-bar[data-state='pick'] .demo-switch[data-on] { background: #fff; }
-.demo-bar[data-state='pick'] .demo-switch[data-on] i { background: #533afd; }
-
 /* ---------- exported screenshot ---------- */
 
 .demo-png {

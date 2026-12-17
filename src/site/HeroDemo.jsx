@@ -107,14 +107,23 @@ export default function HeroDemo() {
       if (!pen || !chart || !done || !exp || !sw) return;
       const chartBox = offsetIn(chart, stage);
       const pad = 10;
+      // The bar's layout differs by state (the switch is only there once done), so
+      // each key is measured in the state where it is shown.
+      const bar = stage.querySelector('.demo-bar');
+      const was = bar.dataset.state;
+      bar.dataset.state = 'done';
       const exportBox = offsetIn(exp, stage);
+      const switchBox = offsetIn(sw, stage);
+      bar.dataset.state = 'pick';
+      const doneBox = offsetIn(done, stage);
+      bar.dataset.state = was;
       setPoints({
         pen: center(offsetIn(pen, stage)),
         start: { x: chartBox.x - pad, y: chartBox.y - pad },
         end: { x: chartBox.x + chartBox.w + pad, y: chartBox.y + chartBox.h + pad },
-        done: center(offsetIn(done, stage)),
+        done: center(doneBox),
         exp: center(exportBox),
-        sw: center(offsetIn(sw, stage)),
+        sw: center(switchBox),
         marquee: { x: chartBox.x - pad, y: chartBox.y - pad, w: chartBox.w + pad * 2, h: chartBox.h + pad * 2 },
         pngX: exportBox.x + exportBox.w / 2,
       });
@@ -224,12 +233,14 @@ export default function HeroDemo() {
                     <span className="demo-btn"><TrashIcon />Discard</span>
                   </span>
                 </div>
-                <span className="demo-divider" />
-                <span className="demo-wf">
-                  <PenIcon size={14} />
-                  Wireframe
-                  <span className="demo-switch" data-target="switch" data-on={wireOn || undefined}><i /></span>
-                </span>
+                <div className="demo-tail">
+                  <span className="demo-divider" />
+                  <span className="demo-wf">
+                    <PenIcon size={14} />
+                    Wireframe
+                    <span className="demo-switch" data-target="switch" data-on={wireOn || undefined}><i /></span>
+                  </span>
+                </div>
               </div>
 
               <div className="demo-png" data-run={phase === 'export' || undefined} style={{ left: points.pngX }}>

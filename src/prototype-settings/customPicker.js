@@ -187,7 +187,10 @@ export function startCustomPicker({ groupTargets = '', onPick, onSelect }) {
   // Switching windows or pressing Escape abandons the selection without picking.
   const cancelDrag = () => { endDrag(); };
   const onKeyDown = event => {
-    if (event.key === 'Escape' && drag) cancelDrag();
+    if (event.key !== 'Escape' || !drag) return;
+    cancelDrag();
+    // Only abandons the drag; the same press doesn't also leave edit mode.
+    event.stopPropagation();
   };
 
   function onClick(event) {

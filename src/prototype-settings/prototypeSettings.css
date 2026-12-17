@@ -614,15 +614,6 @@ html[data-ps-bar] body {
   background: #533AFD;
 }
 
-/* On the blurple bar (picking) a blurple switch would vanish, so it inverts. */
-.ps-bar[data-mode="edit"] .ps-switch[aria-checked="true"] {
-  background: #FFFFFF;
-}
-
-.ps-bar[data-mode="edit"] .ps-switch[aria-checked="true"] .ps-switch-thumb {
-  background: #533AFD;
-}
-
 .ps-bar .ps-switch:focus-visible {
   outline-color: #FFFFFF;
 }

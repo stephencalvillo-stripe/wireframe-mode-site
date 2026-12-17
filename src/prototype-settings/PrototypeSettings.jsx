@@ -316,6 +316,16 @@ export default function PrototypeSettings({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, picking, groupTargets]);
 
+  // Escape is Done while picking (a drag in progress takes the press first).
+  useEffect(() => {
+    if (!enabled || !picking) return undefined;
+    const onKeyDown = event => {
+      if (event.key === 'Escape') setPicking(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [enabled, picking]);
+
   useEffect(() => {
     if (!enabled || picking) return undefined;
     return startPopupFollower();
@@ -487,12 +497,17 @@ export default function PrototypeSettings({
                 </button>
               )}
             </div>
-            <span className="ps-toast-divider" aria-hidden="true" />
-            <div className="ps-bar-toggle">
-              <PenIcon />
-              <span id={titleId} className="ps-bar-toggle-label">Wireframe</span>
-              <Switch checked labelledBy={titleId} onToggle={onToggleWireframe} />
-            </div>
+            {/* While picking, Done is the only way out, so the switch stays away. */}
+            {!picking && (
+              <>
+                <span className="ps-toast-divider" aria-hidden="true" />
+                <div className="ps-bar-toggle">
+                  <PenIcon />
+                  <span id={titleId} className="ps-bar-toggle-label">Wireframe</span>
+                  <Switch checked labelledBy={titleId} onToggle={onToggleWireframe} />
+                </div>
+              </>
+            )}
           </div>
         )}
         {discarding && (

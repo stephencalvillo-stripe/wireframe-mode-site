@@ -640,8 +640,11 @@
   transition: transform 0.16s cubic-bezier(0.2, 0, 0.1, 1);
 }
 
-.demo-switch[data-on] { background: #a79bff; }
+.demo-switch[data-on] { background: #533afd; }
 .demo-switch[data-on] i { transform: translateX(12px); }
+/* On the blurple bar (picking) a blurple switch would vanish, so it inverts. */
+.demo-bar[data-state='pick'] .demo-switch[data-on] { background: #fff; }
+.demo-bar[data-state='pick'] .demo-switch[data-on] i { background: #533afd; }
 
 /* ---------- exported screenshot ---------- */
 

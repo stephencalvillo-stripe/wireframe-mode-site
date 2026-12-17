@@ -782,7 +782,7 @@ html[data-ps-bar] body {
   width: 480px;
   max-width: calc(100vw - 32px);
   padding: 20px;
-  border: 1px solid var(--ps-border);
+  border: 1px solid var(--ps-ink);
   border-radius: 16px;
   background: var(--ps-bg);
   box-shadow: var(--ps-shadow);
